@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LoopVideo from "../components/LoopVideo";
 import { projects } from "../data/projects";
 import styles from "./index.module.css";
 
@@ -15,7 +16,7 @@ export default function WorkIndex() {
   return (
     <div className={styles.page}>
       <Link href="/" className={styles.back}>
-        ← Back home
+        José Mario Hernández
       </Link>
 
       <h1 className={styles.title}>Work</h1>
@@ -28,10 +29,17 @@ export default function WorkIndex() {
         {studies.map((project) => (
           <li key={project.slug}>
             <Link href={`/work/${project.slug}`} className={styles.card}>
-              <span className={styles.cardYear}>{project.year}</span>
-              <h2 className={styles.cardTitle}>{project.title}</h2>
-              <p className={styles.cardIntro}>{project.caseStudy.intro}</p>
-              <span className={styles.cardCta}>Read case study →</span>
+              <div className={styles.clip}>
+                <LoopVideo
+                  poster={`/videos/${project.slug}-poster.webp`}
+                  sources={[{ src: `/videos/${project.slug}.mp4`, type: "video/mp4" }]}
+                />
+              </div>
+              <div>
+                <h2 className={styles.cardTitle}>{project.title}</h2>
+                <p className={styles.cardIntro}>{project.summary}</p>
+                <span className={styles.cardCta}>Read the case study</span>
+              </div>
             </Link>
           </li>
         ))}

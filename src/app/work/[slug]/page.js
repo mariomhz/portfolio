@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
+import LoopVideo from "../../components/LoopVideo";
 import ReadingProgress from "../../components/ReadingProgress";
 import { projects, getProject } from "../../data/projects";
 import styles from "./caseStudy.module.css";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
       description: project.caseStudy.intro,
       type: "article",
       url: `/work/${project.slug}`,
-      images: [{ url: project.screenshot }],
+      images: [{ url: `/og/${project.slug}.jpg`, width: 1200, height: 630 }],
     },
   };
 }
@@ -37,92 +37,90 @@ export default async function CaseStudy({ params }) {
   if (!project) notFound();
 
   const { caseStudy } = project;
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
     <>
       <ReadingProgress />
       <div className={styles.page}>
-      <header className={styles.header}>
-        <Link href="/work" className={styles.back}>
-          ← All case studies
-        </Link>
+        <nav className={styles.top} aria-label="Site">
+          <Link href="/">José Mario Hernández</Link>
+          <Link href="/work">All work</Link>
+        </nav>
 
-        <h1 className={styles.title}>{project.title}</h1>
-        <p className={styles.intro}>{caseStudy.intro}</p>
-
-        <dl className={styles.meta}>
-          <div>
-            <dt>Role</dt>
-            <dd>{project.role}</dd>
+        <header>
+          <h1 className={styles.title}>{project.title}</h1>
+          <div className={styles.clip}>
+            <LoopVideo
+              eager
+              poster={`/videos/${project.slug}-poster.webp`}
+              sources={[{ src: `/videos/${project.slug}.mp4`, type: "video/mp4" }]}
+            />
           </div>
-          <div>
-            <dt>Year</dt>
-            <dd>{project.year}</dd>
+
+          <div className={styles.summary}>
+            <p className={styles.intro}>{caseStudy.intro}</p>
+            <div>
+              <dl className={styles.facts}>
+                <dt>Role</dt>
+                <dd>{project.role}</dd>
+                <dt>Year</dt>
+                <dd>{project.year}</dd>
+                <dt>Stack</dt>
+                <dd>{project.tags.join(", ")}</dd>
+              </dl>
+              <div className={styles.links}>
+                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  Visit the site
+                </a>
+                {project.github && (
+                  <a href={project.github} target="_blank" rel="noopener noreferrer">
+                    {project.backend ? "Frontend code" : "Source code"}
+                  </a>
+                )}
+                {project.backend && (
+                  <a href={project.backend} target="_blank" rel="noopener noreferrer">
+                    Backend code
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
-          <div>
-            <dt>Stack</dt>
-            <dd>{project.tags.join(", ")}</dd>
-          </div>
-        </dl>
+        </header>
 
-        <div className={styles.links}>
-          <a href={project.url} target="_blank" rel="noopener noreferrer">
-            Live demo
-          </a>
-          {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer">
-              {project.backend ? "Frontend source" : "Source code"}
-            </a>
-          )}
-          {project.backend && (
-            <a href={project.backend} target="_blank" rel="noopener noreferrer">
-              Backend source
-            </a>
-          )}
-        </div>
-      </header>
+        <main>
+          {caseStudy.sections.map((section) => (
+            <section key={section.heading} className={styles.section}>
+              <h2>{section.heading}</h2>
 
-      {project.screenshot && (
-        <figure className={styles.shot}>
-          <Image
-            src={project.screenshot}
-            alt={`Screenshot of the ${project.title} interface`}
-            width={project.screenshotWidth}
-            height={project.screenshotHeight}
-            sizes="(max-width: 900px) 100vw, 736px"
-            quality={85}
-          />
-        </figure>
-      )}
-
-      <main className={styles.body}>
-        {caseStudy.sections.map((section) => (
-          <section key={section.heading} className={styles.section}>
-            <h2>{section.heading}</h2>
-
-            {section.body?.map((paragraph) => (
-              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-            ))}
-
-            {section.decisions && (
-              <ul className={styles.decisions}>
-                {section.decisions.map((decision) => (
-                  <li key={decision.title}>
-                    <h3>{decision.title}</h3>
-                    <p>{decision.body}</p>
-                  </li>
+              <div className={styles.text}>
+                {section.body?.map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                 ))}
-              </ul>
-            )}
-          </section>
-        ))}
-      </main>
 
-      <footer className={styles.footer}>
-        <Link href="/work" className={styles.back}>
-          ← All case studies
+                {section.decisions && (
+                  <ul className={styles.decisions}>
+                    {section.decisions.map((decision) => (
+                      <li key={decision.title}>
+                        <h3>{decision.title}</h3>
+                        <p>{decision.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+          ))}
+        </main>
+
+        <Link
+          href={`/work/${next.slug}`}
+          className={styles.next}
+          style={{ backgroundImage: `url(${next.image})` }}
+        >
+          <span>Next project</span>
+          <span className={styles.nextTitle}>{next.title}</span>
         </Link>
-      </footer>
       </div>
     </>
   );

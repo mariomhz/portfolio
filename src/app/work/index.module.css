@@ -1,112 +1,101 @@
 .page {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 6rem 1.5rem 8rem;
+  padding: 1.25rem;
   color: white;
 }
 
 .back {
-  font-family: var(--font-roboto-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-  transition: color 0.3s ease;
+  display: inline-block;
+  padding: 0.75rem 0;
+  margin: -0.75rem 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .back:hover {
-  color: white;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 .title {
-  font-family: var(--font-montserrat), sans-serif;
-  font-size: clamp(44px, 9vw, 84px);
-  font-weight: 400;
-  letter-spacing: -2px;
-  line-height: 1;
-  margin: 2.5rem 0 1.5rem;
+  margin: clamp(4rem, 14vh, 8rem) 0 0 -0.05em;
+  font-size: clamp(4.5rem, 15.5vw, 17rem);
+  line-height: 0.8;
+  letter-spacing: -0.055em;
 }
 
 .intro {
-  font-family: var(--font-roboto-mono), monospace;
-  font-size: 16px;
+  max-width: 26em;
+  margin: 2.5rem 0 clamp(4rem, 12vh, 7rem);
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.4;
   text-transform: none;
-  letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 4rem;
 }
 
 .list {
+  display: grid;
+  gap: clamp(4rem, 12vh, 7rem);
   list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
 }
 
 .card {
-  display: block;
-  padding: 2.25rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: grid;
+  gap: 1.5rem;
 }
 
-.list li:last-child .card {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+.clip {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
 }
 
-.cardYear {
-  display: block;
-  font-family: var(--font-roboto-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
-  margin-bottom: 0.75rem;
+.clip video {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover video {
+  transform: scale(1.02);
 }
 
 .cardTitle {
   font-family: var(--font-montserrat), sans-serif;
-  font-size: clamp(26px, 4.5vw, 40px);
+  font-size: clamp(3rem, 7vw, 7rem);
   font-weight: 400;
-  letter-spacing: -1px;
-  line-height: 1.1;
-  color: white;
-  margin-bottom: 1rem;
-  transition: opacity 0.3s ease;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
 }
 
 .cardIntro {
-  font-family: var(--font-roboto-mono), monospace;
-  font-size: 14px;
+  max-width: 30rem;
+  margin: 1.25rem 0 1rem;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 1.0625rem;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.5;
   text-transform: none;
-  letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 1.25rem;
 }
 
 .cardCta {
-  font-family: var(--font-roboto-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-  transition: color 0.3s ease;
-}
-
-.card:hover .cardTitle {
-  opacity: 0.75;
+  display: inline-block;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.4);
+  font-size: 0.875rem;
+  transition: border-color 0.3s ease;
 }
 
 .card:hover .cardCta {
-  color: white;
+  border-color: white;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 900px) {
   .page {
-    padding: 8rem 2rem 10rem;
+    padding: 2rem;
+  }
+
+  .card {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: 3rem;
   }
 }
