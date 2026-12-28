@@ -15,7 +15,7 @@ const robotoMono = Roboto_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://mariohdez.vercel.app";
+const SITE_URL = "https://www.mariohernandezdev.com";
 const TITLE = "José Mario Hernández / Fullstack Developer";
 const DESCRIPTION =
   "Fullstack developer based in Tenerife, Canary Islands. Tecnico Superior en Desarrollo de Aplicaciones Web (DAW). Java, C#, JavaScript, TypeScript, Spring Boot, .NET, MySQL and Linux. Open to junior developer and technical support roles.";

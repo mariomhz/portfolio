@@ -6,7 +6,7 @@ Built as a digital experience where minimalism meets my creativity in an elegant
 
 I added a custom cursor with `mix-blend-mode: difference`, used Lenis to smooth the scroll, added GSAP parallax, and a horizontal projects gallery.
 
-Live: [mariohdez.vercel.app](https://mariohdez.vercel.app)
+Live: [mariohernandezdev.com](https://www.mariohernandezdev.com)
 
 ## Stack
 

@@ -1,6 +1,6 @@
 import { projects } from "./data/projects";
 
-const SITE_URL = "https://mariohdez.vercel.app";
+const SITE_URL = "https://www.mariohernandezdev.com";
 
 export default function sitemap() {
   const now = new Date();
