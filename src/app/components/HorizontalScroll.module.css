@@ -563,3 +563,63 @@
     padding: 0.6rem 0;
   }
 }
+
+/* Notebook screens: tighten the text panels so they fit without a scroll bar
+   of their own. */
+@media (min-width: 769px) and (max-height: 820px) {
+  .skillsPanel,
+  .languagesPanel {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .skillsPanel {
+    padding-bottom: 3.5rem;
+  }
+
+  .skillsTitle {
+    font-size: clamp(32px, 7vh, 56px);
+    margin-bottom: 1.5rem;
+  }
+
+  .skillsCredential {
+    margin: -0.75rem 0 1.25rem;
+  }
+
+  .skillCategory {
+    margin-bottom: 1rem;
+  }
+
+  .skillCategoryTitle {
+    margin-bottom: 0.4rem;
+  }
+
+  .skillsList {
+    gap: 0.25rem 1rem;
+  }
+
+  .skillsList li {
+    font-size: clamp(14px, 2.6vh, 20px);
+  }
+
+  .scrollHint {
+    bottom: 1.25rem;
+  }
+
+  .languageRow {
+    padding: clamp(0.25rem, 1vh, 0.6rem) 0;
+  }
+
+  .languageName {
+    font-size: clamp(16px, 3.2vh, 26px);
+  }
+
+  .projectPanel {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .projectInfo {
+    gap: 1.1rem;
+  }
+}
