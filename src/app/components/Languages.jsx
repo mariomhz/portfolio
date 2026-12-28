@@ -9,7 +9,7 @@ const languages = [
   { lang: "es", own: "Español", name: "Spanish", level: "Native" },
   { lang: "en", own: "English", name: "English", level: "C2" },
   { lang: "it", own: "Italiano", name: "Italian", level: "C2" },
-  { lang: "ca", own: "Català", name: "Catalan", level: "C1" },
+  { lang: "ca", own: "Català", name: "Catalan", level: "B2" },
   { lang: "fr", own: "Français", name: "French", level: "B2" },
   { lang: "en", own: "ASL", name: "American Sign Language", level: "B2" },
   { lang: "no", own: "Norsk", name: "Norwegian", level: "A2" },
