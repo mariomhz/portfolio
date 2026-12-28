@@ -18,7 +18,7 @@ const robotoMono = Roboto_Mono({
 const SITE_URL = "https://www.mariohernandezdev.com";
 const TITLE = "José Mario Hernández / Fullstack Developer";
 const DESCRIPTION =
-  "Fullstack developer based in Tenerife, Canary Islands. Tecnico Superior en Desarrollo de Aplicaciones Web (DAW). Java, C#, JavaScript, TypeScript, Spring Boot, .NET, MySQL and Linux. Open to junior developer and technical support roles.";
+  "Fullstack developer based in Tenerife, Canary Islands. Tecnico Superior en Desarrollo de Aplicaciones Web (DAW). Java, C#, JavaScript, TypeScript, Spring Boot, .NET, MySQL and Linux. Open to developer roles in the Canary Islands or anywhere in Europe.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
