@@ -5,7 +5,7 @@ import styles from "./index.module.css";
 export const metadata = {
   title: "Work / José Mario Hernández",
   description:
-    "Case studies for MiCultura, SkyAbove and MOSIR: what the problem was, what I decided, what broke and what I would change.",
+    "Case studies for Alisio, SkyAbove and MOSIR: what the problem was, what I decided, what broke and what I would change.",
   alternates: { canonical: "/work" },
 };
 

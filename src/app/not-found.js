@@ -17,7 +17,7 @@ export default function NotFound() {
       <nav className={styles.links} aria-label="Suggested pages">
         <Link href="/">Home</Link>
         <Link href="/work">Work</Link>
-        <Link href="/work/micultura">MiCultura</Link>
+        <Link href="/work/alisio">Alisio</Link>
         <Link href="/work/skyabove">SkyAbove</Link>
         <Link href="/work/mosir">MOSIR</Link>
       </nav>

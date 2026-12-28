@@ -1,28 +1,45 @@
 export const projects = [
   {
     id: 1,
-    slug: "micultura",
-    title: "MICULTURA",
+    slug: "alisio",
+    title: "ALISIO",
     year: "2026",
-    description: "Cultural events platform for Tenerife, built in a pair for our DAW final project. I owned the Spring Boot API: JWT auth with refresh-token rotation, filtering and pagination over PostgreSQL, and a natural-language event search that uses Gemini to pick from the real catalogue rather than generate answers. On the Next.js App Router frontend I built the event catalogue, the Leaflet map and the FullCalendar view. The catalogue falls back to a cached snapshot when the free backend is asleep, so the demo still works.",
-    url: "https://micultura.vercel.app",
+    description: "What is on in Tenerife, read every day from the people who organise it. A Spring Boot API imports real events from the Auditorio, TEA and the Cabildo, handles JWT auth with refresh-token rotation, and answers questions in plain Spanish with Gemini choosing from the real catalogue. The Next.js frontend has an agenda, a calendar, a map and artwork generated for each event. It began as MiCultura, a two person final project, and I have since rebuilt it on my own.",
+    url: "https://alisio.mariohernandezdev.com",
     github: "https://github.com/mariomhz/micultura-frontend",
     backend: "https://github.com/mariomhz/micultura-backend",
     image: "/portraits/gradient6.avif",
-    screenshot: "/projects/micultura-screenshot.webp",
-    screenshotWidth: 1353,
-    screenshotHeight: 1122,
-    tags: ["Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "JWT Auth", "Gemini API", "Leaflet", "Tailwind CSS"],
-    role: "Two person team. I owned the backend and built the catalogue, map and calendar on the frontend.",
+    screenshot: "/projects/alisio-screenshot.webp",
+    screenshotWidth: 1800,
+    screenshotHeight: 2160,
+    tags: ["Next.js", "TypeScript", "Spring Boot", "PostgreSQL", "JWT Auth", "Gemini API", "WebGL", "Leaflet"],
+    role: "Started as a two person final project, where I owned the backend and built the catalogue, map and calendar. The real events, the new name and the redesign are my own work.",
     caseStudy: {
       intro:
-        "Our final project for the DAW cycle: a platform for finding cultural events across Tenerife, with a map, a calendar and a filterable catalogue. Built in a pair. I wrote the Spring Boot API and the parts of the frontend that consume it.",
+        "One place to see what is on in Tenerife, taken straight from the people who organise it. It started as MiCultura, a final project built in a pair. Afterwards I replaced the invented events with real ones, gave it a new name and redesigned all of it.",
       sections: [
         {
           heading: "The idea",
           body: [
             "We could have built anything for the final project, and we chose to build something for the island we actually live on: one place to find the concerts, exhibitions, festivals and markets happening across Tenerife, instead of hunting through a different page for each one.",
             "It also meant the project had a real shape to it. Events have dates, prices, categories and locations, and every one of those turns into a decision about how you store it, how you filter it and how you show it. That was more interesting than inventing a problem to solve.",
+          ],
+        },
+        {
+          heading: "From invented events to real ones",
+          body: [
+            "The version we handed in had a flaw no feature could hide: the events were made up. You could search them, save them and find them on a map, but you could not go to any of them.",
+            "So the API now reads three official sources: the Auditorio de Tenerife, TEA and the sports calendar of the Cabildo. Each one has its own reader, because each publishes in its own way, and all of them end up as the same kind of event, with a link back to the official page. The importer reads one page at a time with a pause in between, so it does not strain the sites it depends on.",
+            "The careful part is what happens when something goes missing. An event its organiser stops listing has probably been cancelled, so it gets hidden. But if more than half of a source disappears at once, it is far more likely that their page changed than that everything was called off, so the importer keeps what it has and logs a warning. If one source is down, the others still update.",
+            "There is no fixed hour for any of this. Free hosting sleeps, and a job set for four in the morning would simply never run. Instead the server checks shortly after every start, and hourly while it is awake, whether each source is more than twenty hours old.",
+          ],
+        },
+        {
+          heading: "A name and a look of its own",
+          body: [
+            "MiCultura sounded like coursework and looked like it too: purple, yellow, thick borders, stock photos. Alisio is the trade wind that shapes the weather of these islands, and it gave the design somewhere to start.",
+            "The venues own their photographs, so I did not use them. Every event gets its own artwork instead: a small WebGL shader draws a grainy field of colour that moves like wind, with the palette set by the category and the shape set by the event. The same event always gets the same picture. Without WebGL there is a plain gradient underneath.",
+            "Most of the redesign was removing things. The animation library, the CSS framework, the template pages and a ticket counter that never did anything all went. What is left is type, thin lines and the colour of the events themselves.",
           ],
         },
         {
@@ -45,7 +62,7 @@ export const projects = [
           heading: "Filtering without a pile of if statements",
           body: [
             "The catalogue filters by category, free text, date range and price range, in any combination. Writing that as branching query methods gets ugly fast, so the API composes JPA Specifications instead: one small specification per filter, combined with and, and null ones simply skipped.",
-            "One of those is always applied and is not optional. noFinalizado restricts results to events happening today or later, because a cultural events site that shows you last month's concerts is not doing its job. That decision comes back later in a way I did not expect.",
+            "One of those is always applied and is not optional. noFinalizado restricts results to events happening today or later, because an events site that shows you last month's concerts is not doing its job. That decision comes back later in a way I did not expect.",
           ],
         },
         {
@@ -59,16 +76,16 @@ export const projects = [
         {
           heading: "Making the demo survive its own hosting",
           body: [
-            "Fixing it once was not enough, because free hosting sleeps. The backend spins down after fifteen minutes of inactivity and takes the better part of a minute to wake, and nobody waits a minute at an empty page.",
-            "So I did to the frontend what I had already done in SkyAbove: when the API cannot be reached, serve the last known good data instead of nothing. The seeded catalogue is snapshotted into the frontend, with dates stored as day offsets and resolved against today so the cached events never age out the way the original ones did. The offline path repeats the same filtering the backend does, so the cached catalogue behaves like the live one. Reads give up after eight seconds and fall back. Writes still fail loudly, because quietly pretending a save worked would be a much worse lie than showing slightly old data.",
-            "The page says so when it is serving the snapshot. Showing cached data as though it were live would be the kind of small dishonesty I was trying to design out in the first place.",
+            "Fixing it once was not enough, because free hosting sleeps. The backend spins down when nobody is using it and can take a minute or two to wake, and nobody waits that long at an empty page.",
+            "So I did to the frontend what I had already done in SkyAbove: when the API cannot be reached, serve the last known good data instead of nothing. My first version shipped a snapshot of the seeded catalogue inside the frontend. With real events that no longer made sense, so now the site keeps a copy of the last catalogue the API actually returned, shows that, drops anything already over, and keeps trying until the server wakes up and the live list takes its place.",
+            "The page says so when it is showing the saved copy. Presenting saved data as though it were live would be the kind of small dishonesty I was trying to design out in the first place. Writes still fail loudly, because pretending a save worked would be a much worse lie than showing slightly old data.",
           ],
         },
         {
           heading: "What’s next",
           body: [
-            "Schema changes still run through Hibernate's ddl-auto, which is fine for coursework and wrong for anything real, so a proper migration tool is the first thing I would add. I would also like saved events to survive more than they currently do, and to keep building on the search rather than leaving it where the deadline left it.",
-            "The bigger thing I want is real data. Right now the catalogue is seeded, and the version of this I would actually use pulls from the places these events are really announced.",
+            "More sources. Three cover a good part of what happens on the island, but not the town halls, the smaller venues or the fiestas, and those are the ones that are hardest to find out about.",
+            "Schema changes still run through Hibernate's ddl-auto, which was fine for coursework and is wrong for anything real, so a proper migration tool is the next thing I would add underneath.",
           ],
         },
       ],
