@@ -2,9 +2,18 @@
 
 import { useEffect, useRef } from "react";
 import ParallaxImage from "./components/ParallaxImage";
-import ParallaxVideo from "./components/ParallaxVideo";
-import HorizontalScroll from "./components/HorizontalScroll";
+import Hero from "./components/Hero";
+import Projects from "./components/Projects";
+import Languages from "./components/Languages";
 import { LenisProvider } from "./context/LenisContext";
+import styles from "./home.module.css";
+
+const skills = [
+  { title: "Languages", items: ["Java", "TypeScript", "JavaScript", "C#", "SQL", "HTML & CSS"] },
+  { title: "Backend", items: ["Spring Boot", ".NET", "Node.js", "REST APIs & JWT", "PostgreSQL & MySQL", "LLM APIs"] },
+  { title: "Interfaces", items: ["React", "Next.js", "Tailwind CSS", "Accessibility", "Performance & SEO", "Figma"] },
+  { title: "Motion & systems", items: ["Three.js & WebGL", "GSAP", "Linux", "Docker", "Git & CI/CD"] },
+];
 
 const isTouchDevice = () => {
   try {
@@ -85,18 +94,6 @@ export default function Home() {
     section.focus({ preventScroll: true });
   };
 
-  const handleAnchor = (id) => (e) => {
-    e.preventDefault();
-    scrollToId(id);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-    });
-  };
-
   return (
     <LenisProvider>
       <a className="skip-link" href="#projects">
@@ -106,138 +103,76 @@ export default function Home() {
       <div ref={cursorRef} className="custom-cursor" aria-hidden="true" />
 
       <div className="app">
-        <header id="hero" className="hero">
-          <div className="title">
-            <h1>José Mario Hernández</h1>
-            <p className="role">Fullstack developer</p>
-            <p className="location">
-              Tenerife, Canary Islands ·{" "}
-              <span className="languages-count">8 languages</span>
-              <span className="sr-only">
-                : Portuguese and Spanish natively, Italian, English, Catalan,
-                French, American Sign Language and Norwegian
-              </span>
-            </p>
-          </div>
-
-          <nav className="nav" aria-label="Primary">
-            <a href="#projects" onClick={handleAnchor("projects")}>PROJECTS</a>
-            <a href="#about" onClick={handleAnchor("about")}>PROFILE</a>
-            <a href="#contact" onClick={handleAnchor("contact")}>CONTACT</a>
-          </nav>
-
-          <button
-            type="button"
-            className="scroll-indicator"
-            onClick={() => scrollToId("projects")}
-          >
-            <span aria-hidden="true">SCROLL</span>
-            <span className="sr-only">Scroll to projects</span>
-            <svg
-              className="scroll-arrow"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M12 5v14M19 12l-7 7-7-7" />
-            </svg>
-          </button>
-        </header>
+        <Hero onNavigate={scrollToId} />
 
         <main>
-          <HorizontalScroll />
+          <Projects />
+          <Languages />
 
-          <section id="about" className="about" aria-labelledby="about-heading">
-            <div className="col intro">
-              <h2 id="about-heading" className="section-label">Who am I?</h2>
-              <blockquote className="creed">
-                &ldquo;To create is to bring something into existence that wasn&rsquo;t there before.&rdquo;
-                <cite>Rick Rubin, The Creative Act</cite>
-              </blockquote>
-              <p>
-                I believe technology is the tool I was given to create and I use it to shape digital experiences.
-              </p>
-              <p>
-                I want to create work that is accessible, unique. I want to make websites more useful, more beautiful, more fun. I want to work with people, not for people, because I believe when humans think and work together we can achieve some pretty incredible stuff.
-              </p>
-              <p>
-                I speak Portuguese, Spanish, English, Italian, Catalan, French, Norwegian, and American Sign Language, which shapes how I think about breaking communication barriers, human and digital.
-              </p>
-              <p>
-                I trained in web application development, I run Linux on my daily machines, and I work out of the terminal, Git and Docker.
-              </p>
-            </div>
-            <div className="col portrait">
-              <div className="portrait-container">
-                <div className="img">
-                  <ParallaxVideo
-                    sources={[
-                      { src: "/videos/fuzzy-av1.mp4", type: "video/mp4; codecs=av01.0.05M.08" },
-                      { src: "/videos/fuzzy.mp4", type: "video/mp4" },
-                    ]}
-                    poster="/videos/fuzzy-poster.webp"
-                  />
+          <section id="about" className={styles.about} aria-labelledby="about-heading">
+            <h2 id="about-heading" className="sr-only">
+              Profile
+            </h2>
+            <p className={styles.statement}>
+              I believe technology is the tool I was given to create.
+            </p>
+            <p className={styles.statement}>
+              I want to make websites more useful, more beautiful and more fun, and I want to
+              make them with people, not for people.
+            </p>
+
+            <div className={styles.skills}>
+              {skills.map((group) => (
+                <div key={group.title}>
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
+              ))}
             </div>
+            <p className={styles.degree}>
+              Técnico Superior en Desarrollo de Aplicaciones Web (DAW), 2026
+            </p>
           </section>
 
-          <section id="contact" className="banner" aria-labelledby="contact-heading">
-            <div className="img">
-              <ParallaxImage
-                src="/portraits/gradient2.avif"
-                alt=""
-                width={1300}
-                height={975}
-              />
+          <section id="contact" className={styles.contact} aria-labelledby="contact-heading">
+            <div className={styles.background}>
+              <ParallaxImage src="/portraits/gradient2.avif" alt="" width={1300} height={975} />
             </div>
 
-            <div className="banner-copy">
-              <h2 id="contact-heading">GET IN TOUCH WITH ME!</h2>
-              <p className="subtitle">
-                Open to junior developer and technical support roles, and always up for collaborating on new projects.
+            <div className={styles.copy}>
+              <h2 id="contact-heading">Let’s make something.</h2>
+              <p>
+                I’m looking for a developer role, in the Canary Islands or anywhere in Europe,
+                and I’m always up for collaborating on new projects.
               </p>
-              <div className="buttons">
+              <a className={styles.email} href="mailto:mariohrdezdeveloper@gmail.com">
+                mariohrdezdeveloper@gmail.com
+              </a>
+            </div>
+
+            <footer className={styles.end}>
+              <nav aria-label="Elsewhere">
+                <a href="/mario-hernandez-cv.pdf" download="Mario Hernandez CV.pdf">
+                  Download CV
+                </a>
                 <a href="https://www.linkedin.com/in/mariohrdezc/" target="_blank" rel="noopener noreferrer">
                   LinkedIn
-                </a>
-                <a href="mailto:mariohrdezdeveloper@gmail.com">
-                  Email Me
                 </a>
                 <a href="https://github.com/mariomhz" target="_blank" rel="noopener noreferrer">
                   GitHub
                 </a>
-                <a href="/mario-hernandez-cv.pdf" download="Mario Hernandez CV.pdf">
-                  Download CV
+                <a href="https://instagram.com/mariocoding" target="_blank" rel="noopener noreferrer">
+                  Instagram
                 </a>
-              </div>
-            </div>
+              </nav>
+              <p>Site and 3D art by Mario Hernández</p>
+            </footer>
           </section>
         </main>
-
-        <footer className="footer">
-          <div className="col">
-            <p>
-              <a href="https://instagram.com/mariocoding" target="_blank" rel="noopener noreferrer">Instagram</a>
-              {" / "}
-              <a href="https://github.com/mariomhz" target="_blank" rel="noopener noreferrer">Github</a>
-              {" / "}
-              <a href="https://www.linkedin.com/in/mariohrdezc/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </p>
-            <nav className="footer-links" aria-label="Footer">
-              <button type="button" onClick={() => scrollToId("projects")}>Projects</button>
-              <button type="button" onClick={() => scrollToId("about")}>About</button>
-              <button type="button" onClick={() => scrollToId("contact")}>Contact</button>
-              <button type="button" onClick={scrollToTop}>Back to top</button>
-            </nav>
-            <div className="credits">
-              <p>&copy; developed and designed by Mario Hernandez</p>
-              <p className="credit">3D art created by me.</p>
-            </div>
-          </div>
-        </footer>
       </div>
     </LenisProvider>
   );
