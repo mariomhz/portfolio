@@ -48,9 +48,9 @@ const skillCategories = [
 
 const languages = [
   { code: "ES", name: "Spanish", level: "Native" },
-  { code: "IT", name: "Italian", level: "Native" },
   { code: "PT", name: "Portuguese", level: "Native" },
   { code: "EN", name: "English", level: "C2" },
+  { code: "IT", name: "Italian", level: "C2" },
   { code: "CA", name: "Catalan", level: "C1" },
   { code: "FR", name: "French", level: "B2" },
   { code: "ASL", name: "American Sign Language", level: "B2" },

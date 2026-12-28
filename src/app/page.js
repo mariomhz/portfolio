@@ -114,7 +114,7 @@ export default function Home() {
               Tenerife, Canary Islands ·{" "}
               <span className="languages-count">8 languages</span>
               <span className="sr-only">
-                : Portuguese, Spanish and Italian natively, English, Catalan,
+                : Portuguese and Spanish natively, Italian, English, Catalan,
                 French, American Sign Language and Norwegian
               </span>
             </p>
