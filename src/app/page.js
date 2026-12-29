@@ -149,6 +149,7 @@ export default function Home() {
                 I’m looking for a developer role, in the Canary Islands or anywhere in Europe,
                 and I’m always up for collaborating on new projects.
               </p>
+              <p>I’m a Spanish and Italian citizen, so I don’t need a visa to work in the EU.</p>
               <a className={styles.email} href="mailto:mariohrdezdeveloper@gmail.com">
                 mariohrdezdeveloper@gmail.com
               </a>

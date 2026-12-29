@@ -79,7 +79,7 @@ export const projects = [
     role: "Solo project",
     caseStudy: {
       intro:
-        "Brazil is close to my heart, and I wanted a way to hand its music to someone who has never heard it. So this is a map, where every state opens onto its own music. Its full name is Para quem não conhece a música brasileira, for those who don't know Brazilian music.",
+        "Brazil is my country, even if my passports are Spanish and Italian, and I wanted a way to hand its music to someone who has never heard it. So this is a map, where every state opens onto its own music. Its full name is Para quem não conhece a música brasileira, for those who don't know Brazilian music.",
       sections: [
         {
           heading: "The map is the menu",
@@ -112,7 +112,7 @@ export const projects = [
         {
           heading: "Being careful with the facts",
           body: [
-            "This is other people's culture, so a confident mistake is worse than a gap. Album years only appear when Wikidata or MusicBrainz agrees with them, which removed almost half of the ones I had. The site also asks anyone who spots an error to write to me.",
+            "This is my country's music, so a confident mistake is worse than a gap. Album years only appear when Wikidata or MusicBrainz agrees with them, which removed almost half of the ones I had. The site also asks anyone who spots an error to write to me.",
             "The covers belong to their artists and labels. One setting turns them all into plain coloured blocks with the title, and the layout still holds.",
           ],
         },
