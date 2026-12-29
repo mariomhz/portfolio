@@ -79,7 +79,7 @@ export const projects = [
     role: "Solo project",
     caseStudy: {
       intro:
-        "Brazil is my country, even if my passports are Spanish and Italian, and I wanted a way to hand its music to someone who has never heard it. So this is a map, where every state opens onto its own music. Its full name is Para quem não conhece a música brasileira, for those who don't know Brazilian music.",
+        "I wanted a way to hand the music from Brazilto someone who has never heard it. So this is a map, where every state opens onto its own music. Its full name is Para quem não conhece a música brasileira, for those who don't know Brazilian music.",
       sections: [
         {
           heading: "The map is the menu",
