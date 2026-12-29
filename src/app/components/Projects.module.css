@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 1.5rem 1.25rem 4rem;
+  padding: 1.5rem 1.25rem 5rem;
 }
 
 .media {
@@ -81,12 +81,6 @@
   border-color: white;
 }
 
-.divider {
-  height: 22vh;
-  background-size: cover;
-  background-position: center;
-}
-
 /* Same condition as the pinned scroll in Projects.jsx. */
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .section {
@@ -103,10 +97,16 @@
   }
 
   .project {
-    width: 90vw;
+    /* Narrower than the window, so the next project shows at the side. */
+    width: 88vw;
     height: 100%;
     gap: clamp(1.25rem, 3vh, 2rem);
-    padding: 2rem;
+    padding: 2rem 0 2rem 2rem;
+  }
+
+  .project:last-child {
+    width: 100vw;
+    padding-right: 2rem;
   }
 
   .media {
@@ -129,10 +129,5 @@
 
   .summary {
     font-size: clamp(1rem, 1.25vw, 1.25rem);
-  }
-
-  .divider {
-    width: 16vw;
-    height: 100%;
   }
 }

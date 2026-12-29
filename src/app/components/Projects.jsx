@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -61,52 +61,43 @@ export default function Projects() {
       </h2>
 
       <div ref={trackRef} className={styles.track}>
-        {projects.map((project, index) => (
-          <Fragment key={project.slug}>
-            {index > 0 && (
-              <div
-                className={styles.divider}
-                style={{ backgroundImage: `url(${project.image})` }}
-                aria-hidden="true"
+        {projects.map((project) => (
+          <article key={project.slug} className={styles.project}>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.media}
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              <LoopVideo
+                className={styles.clip}
+                poster={`/videos/${project.slug}-poster.webp`}
+                sources={[{ src: `/videos/${project.slug}.mp4`, type: "video/mp4" }]}
               />
-            )}
-            <article className={styles.project}>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.media}
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <LoopVideo
-                  className={styles.clip}
-                  poster={`/videos/${project.slug}-poster.webp`}
-                  sources={[{ src: `/videos/${project.slug}.mp4`, type: "video/mp4" }]}
-                />
-              </a>
+            </a>
 
-              <div className={styles.info}>
-                <h3 className={styles.title}>
-                  <a href={project.url} target="_blank" rel="noopener noreferrer">
-                    {project.title}
-                  </a>
-                </h3>
-                <div className={styles.text}>
-                  <p className={styles.summary}>{project.summary}</p>
-                  <p className={styles.tags}>{project.tags.join(" / ")}</p>
-                </div>
-                <div className={styles.links}>
-                  <a href={project.url} target="_blank" rel="noopener noreferrer">
-                    Visit<span className="sr-only"> {project.title}</span>
-                  </a>
-                  <Link href={"/work/" + project.slug}>
-                    Case study<span className="sr-only"> for {project.title}</span>
-                  </Link>
-                </div>
+            <div className={styles.info}>
+              <h3 className={styles.title}>
+                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  {project.title}
+                </a>
+              </h3>
+              <div className={styles.text}>
+                <p className={styles.summary}>{project.summary}</p>
+                <p className={styles.tags}>{project.tags.join(" / ")}</p>
               </div>
-            </article>
-          </Fragment>
+              <div className={styles.links}>
+                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  Visit<span className="sr-only"> {project.title}</span>
+                </a>
+                <Link href={"/work/" + project.slug}>
+                  Case study<span className="sr-only"> for {project.title}</span>
+                </Link>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
     </section>

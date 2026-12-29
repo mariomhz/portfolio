@@ -1,46 +1,21 @@
 .hero {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100vh;
-  height: 100svh;
-  padding: 1.25rem;
+  gap: 3rem;
+  --side: 1.25rem;
+  height: 75vh;
+  height: 75svh;
+  padding: var(--side);
   overflow: hidden;
   background: black;
 }
 
-/* The clip fades to pure black at its sides, so it needs no frame. It is
-   taller than the hero to keep its top and bottom out of view. */
-.art {
-  position: absolute;
-  top: -8%;
-  right: 50%;
-  height: 124%;
-  aspect-ratio: 648 / 820;
-  transform-origin: center;
-  translate: 50% 0;
-  animation: appear 1.8s ease-out both;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(rgb(0 0 0 / 0.65), transparent 22%, transparent 50%, rgb(0 0 0 / 0.8));
-}
-
-.top,
-.bottom {
-  position: relative;
-  z-index: 1;
-}
-
 .top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
 }
 
 .top p,
@@ -67,7 +42,8 @@
 }
 
 .name {
-  font-size: clamp(3.4rem, min(12.6vw, 25vh), 15rem);
+  /* Hernández fills the width, unless the window is too short for it. */
+  font-size: min((100vw - 2 * var(--side)) / 5.15, 34vh);
   line-height: 0.88;
   letter-spacing: -0.055em;
   margin-left: -0.05em;
@@ -104,37 +80,10 @@
   }
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
 @media (min-width: 900px) {
   .hero {
-    padding: 2rem;
-  }
-
-  .art {
-    top: -12%;
-    right: 8%;
-    height: 128%;
-    translate: none;
-  }
-
-  .hero::before {
-    content: none;
-  }
-
-  .bottom {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  .role {
-    margin: 0 0 0.6em;
-    white-space: nowrap;
+    --side: 2rem;
+    height: 100vh;
+    height: 100svh;
   }
 }

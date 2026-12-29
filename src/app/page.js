@@ -169,7 +169,7 @@ export default function Home() {
                   Instagram
                 </a>
               </nav>
-              <p>Site and 3D art by Mario Hernández</p>
+              <p>Designed and built by Mario Hernández</p>
             </footer>
           </section>
         </main>
