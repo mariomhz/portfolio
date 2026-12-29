@@ -69,7 +69,7 @@ export const projects = [
     title: "MÚSICA BRASILEIRA",
     year: "2026",
     summary: "A map of Brazilian music for people who don't know it yet. Pick a state, meet its genres, play the rhythm, then listen to the records.",
-    description: "Para quem não conhece a música brasileira: 40 genres placed on the states they come from, each with its history, its instruments, a rhythm you can play and change, and 855 albums to listen to. In Portuguese first, with an English version. Written in plain HTML, CSS and JavaScript, with no framework and no build step.",
+    description: "Para quem não conhece a música brasileira: 40 genres placed on the states they come from, each with its history, its instruments, a rhythm you can play and change, and 844 albums to listen to. In Portuguese first, with an English version. Written in plain HTML, CSS and JavaScript, with no framework and no build step.",
     url: "https://musicabrasileira.mariohernandezdev.com",
     image: "/portraits/musica-brasileira.webp",
     screenshot: "/projects/musica-brasileira-screenshot.webp",
