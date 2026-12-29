@@ -6,7 +6,7 @@ import styles from "./index.module.css";
 export const metadata = {
   title: "Work / José Mario Hernández",
   description:
-    "Case studies for Alisio, SkyAbove and MOSIR: what the problem was, what I decided, what broke and what I would change.",
+    "Case studies for Alisio, Música brasileira, MOSIR and SkyAbove: what the problem was, what I decided, what broke and what I would change.",
   alternates: { canonical: "/work" },
 };
 
@@ -21,7 +21,7 @@ export default function WorkIndex() {
 
       <h1 className={styles.title}>Work</h1>
       <p className={styles.intro}>
-        Three projects, written up properly. What the problem was, what I
+        Four projects, written up properly. What the problem was, what I
         decided and why, what broke, and what I would do differently.
       </p>
 

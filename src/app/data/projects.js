@@ -65,6 +65,69 @@ export const projects = [
 
   {
     id: 2,
+    slug: "musica-brasileira",
+    title: "MÚSICA BRASILEIRA",
+    year: "2026",
+    summary: "A map of Brazilian music for people who don't know it yet. Pick a state, meet its genres, play the rhythm, then listen to the records.",
+    description: "Para quem não conhece a música brasileira: 40 genres placed on the states they come from, each with its history, its instruments, a rhythm you can play and change, and 855 albums to listen to. In Portuguese first, with an English version. Written in plain HTML, CSS and JavaScript, with no framework and no build step.",
+    url: "https://musicabrasileira.mariohernandezdev.com",
+    image: "/portraits/musica-brasileira.webp",
+    screenshot: "/projects/musica-brasileira-screenshot.webp",
+    screenshotWidth: 1800,
+    screenshotHeight: 1125,
+    tags: ["JavaScript", "CSS", "Web Audio API", "View Transitions", "SVG"],
+    role: "Solo project",
+    caseStudy: {
+      intro:
+        "Brazil is close to my heart, and I wanted a way to hand its music to someone who has never heard it. So this is a map, where every state opens onto its own music. Its full name is Para quem não conhece a música brasileira, for those who don't know Brazilian music.",
+      sections: [
+        {
+          heading: "The map is the menu",
+          body: [
+            "A list of forty genres means nothing if you have never heard of them. A place does. So you start from the map: choose Pará and you get carimbó, guitarrada and tecnobrega, choose Bahia and you get samba de roda and ijexá. Genres that belong to few states come first, because they say the most about where you are.",
+            "The outlines come from IBGE, the Brazilian statistics office, drawn as plain SVG links. That means the map works with a keyboard, and there is a normal dropdown beside it for the states that are too small to tap.",
+          ],
+        },
+        {
+          heading: "A rhythm you can take apart",
+          body: [
+            "Reading that ijexá is played on an agogô does not tell you what it feels like. More than half of the genre pages have a sixteen step sequencer with one row per instrument. You can play it, slow it down and switch any beat on or off.",
+            "There are no audio files. Every drum is built from oscillators and filtered noise with the Web Audio API, and the notes are queued slightly ahead of time so the beat stays steady even when the page is busy. The rhythms are simplified versions, and the page says so.",
+          ],
+        },
+        {
+          heading: "Flat pictures into record sleeves",
+          body: [
+            "The album covers looked like thumbnails, not like records. Now each one has worn edges, creases, scuffs and print grain, laid over the picture with CSS blend modes. I generated the textures with a small script, in four versions so that neighbours never match. The cover under your mouse leans towards it and catches the light.",
+            "The first version of the grain went on the page background too, and it looked like mould. It is still there, just turned down until you only notice it if you look.",
+            "Opening a genre from the home page uses the View Transitions API: the cover flies from the list to the top of the next page. Browsers without it simply change page.",
+          ],
+        },
+        {
+          heading: "Designs that went in the bin",
+          body: [
+            "It went through several looks before this one: a clean white one, kraft paper with cut out letters, terracotta with line drawings of instruments. The last one was completely wrong, because Brazil is not brown. Green leads now, with yellow and a little blue, and the covers replaced the drawings.",
+          ],
+        },
+        {
+          heading: "Being careful with the facts",
+          body: [
+            "This is other people's culture, so a confident mistake is worse than a gap. Album years only appear when Wikidata or MusicBrainz agrees with them, which removed almost half of the ones I had. The site also asks anyone who spots an error to write to me.",
+            "The covers belong to their artists and labels. One setting turns them all into plain coloured blocks with the title, and the layout still holds.",
+          ],
+        },
+        {
+          heading: "What’s next",
+          body: [
+            "Having people who play these rhythms correct them, and linking to each exact album instead of a Spotify search.",
+          ],
+        },
+      ],
+    },
+  },
+
+  {
+    id: 3,
     slug: "mosir",
     title: "MOSIR",
     year: "2026",
@@ -127,7 +190,7 @@ export const projects = [
     },
   },
   {
-    id: 3,
+    id: 4,
     slug: "skyabove",
     title: "SKYABOVE",
     year: "2026",
