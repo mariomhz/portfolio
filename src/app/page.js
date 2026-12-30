@@ -146,10 +146,13 @@ export default function Home() {
             <div className={styles.copy}>
               <h2 id="contact-heading">Let’s make something.</h2>
               <p>
-                I’m looking for a developer role, in the Canary Islands or anywhere in Europe,
-                and I’m always up for collaborating on new projects.
+                I’m a web developer at IASS, the public body that looks after older people, people
+                with care needs and families across Tenerife.
               </p>
-              <p>I’m a Spanish and Italian citizen, so I don’t need a visa to work in the EU.</p>
+              <p>
+                I’m not looking for a new role, but if you want to talk about an idea,
+                accessibility or languages, I’d love to hear from you.
+              </p>
               <a className={styles.email} href="mailto:mariohrdezdeveloper@gmail.com">
                 mariohrdezdeveloper@gmail.com
               </a>

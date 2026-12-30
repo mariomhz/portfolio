@@ -18,7 +18,7 @@ const robotoMono = Roboto_Mono({
 const SITE_URL = "https://www.mariohernandezdev.com";
 const TITLE = "José Mario Hernández / Fullstack Developer";
 const DESCRIPTION =
-  "Fullstack developer based in Tenerife, Canary Islands. Tecnico Superior en Desarrollo de Aplicaciones Web (DAW). Java, C#, JavaScript, TypeScript, Spring Boot, .NET, MySQL and Linux. Open to developer roles in the Canary Islands or anywhere in Europe.";
+  "Fullstack developer at IASS (Cabildo de Tenerife), in the Canary Islands. Tecnico Superior en Desarrollo de Aplicaciones Web (DAW). Java, C#, JavaScript, TypeScript, Spring Boot, .NET, MySQL and Linux.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,7 +29,6 @@ export const metadata = {
   creator: "José Mario Hernández",
   keywords: [
     "fullstack developer",
-    "junior developer",
     "Next.js",
     "React",
     "Spring Boot",
@@ -95,6 +94,14 @@ const personJsonLd = {
   name: "José Mario Hernández",
   url: SITE_URL,
   jobTitle: "Fullstack Developer",
+  worksFor: {
+    "@type": "GovernmentOrganization",
+    name: "Instituto Insular de Atención Social y Sociosanitaria (IASS)",
+    parentOrganization: {
+      "@type": "GovernmentOrganization",
+      name: "Cabildo de Tenerife",
+    },
+  },
   hasCredential: {
     "@type": "EducationalOccupationalCredential",
     name: "Tecnico Superior en Desarrollo de Aplicaciones Web (DAW)",

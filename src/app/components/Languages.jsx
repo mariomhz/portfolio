@@ -39,7 +39,7 @@ export default function Languages() {
       <h2 id="languages-heading" className={styles.heading}>
         I speak eight languages.
         <br />
-        Happy to interview in any of them.
+        Happy to talk in any of them.
       </h2>
 
       <ul ref={listRef} className={styles.list}>
