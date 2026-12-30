@@ -15,18 +15,8 @@ const skills = [
   { title: "Motion & systems", items: ["Three.js & WebGL", "GSAP", "Linux", "Docker", "Git & CI/CD"] },
 ];
 
-const isTouchDevice = () => {
-  try {
-    return (
-      typeof window !== "undefined" &&
-      ("ontouchstart" in window ||
-        navigator.maxTouchPoints > 0 ||
-        navigator.msMaxTouchPoints > 0)
-    );
-  } catch {
-    return false;
-  }
-};
+// Touchscreen laptops count too, as long as the main pointer is a mouse or trackpad.
+const hasMouse = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
@@ -37,7 +27,7 @@ export default function Home() {
 
   useEffect(() => {
     const cursor = cursorRef.current;
-    if (!cursor || isTouchDevice()) return;
+    if (!cursor || !hasMouse()) return;
 
     const reduced = prefersReducedMotion();
     const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
