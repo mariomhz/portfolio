@@ -120,7 +120,8 @@
 }
 
 .end a,
-.end p {
+.end p,
+.top {
   padding: 0.6rem 0;
   font-size: 0.875rem;
   font-weight: 400;
@@ -128,7 +129,17 @@
   text-transform: none;
 }
 
-.end a:hover {
+.top {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.end a:hover,
+.top:hover {
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }

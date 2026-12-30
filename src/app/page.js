@@ -171,6 +171,9 @@ export default function Home() {
                 </a>
               </nav>
               <p>Designed and built by Mario Hernández</p>
+              <button type="button" className={styles.top} onClick={() => scrollToId("hero")}>
+                Back to top <span aria-hidden="true">↑</span>
+              </button>
             </footer>
           </section>
         </main>
